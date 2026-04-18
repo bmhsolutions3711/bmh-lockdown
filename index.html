@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIK Lockdown — Small-business security audits by an operator, for operators</title>
+<meta name="description" content="AI just got powerful enough to find every vulnerability in your code. Enterprise security tools cost $5K+/mo. You need something built for small business. 48-hour delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --ink: #111;
+    --paper: #faf9f6;
+    --paper-2: #f0ece3;
+    --gold: #d4a017;
+    --gold-bright: #FFD600;
+    --chrome: #5a6068;
+    --muted: #6b6b6b;
+    --line: #e4dfd2;
+    --red: #c53030;
+    --green: #2f855a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    font-size: 17px;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Top bar */
+  .topbar {
+    background: var(--black);
+    color: var(--paper);
+    padding: 0.9rem 0;
+    border-bottom: 3px solid var(--gold-bright);
+  }
+  .topbar .container { display: flex; justify-content: space-between; align-items: center; }
+  .topbar .brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: 0.04em; }
+  .topbar .brand .accent { color: var(--gold-bright); }
+  .topbar .tagline { font-size: 0.72rem; color: #999; letter-spacing: 0.15em; text-transform: uppercase; }
+
+  /* Hero */
+  .hero {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.5rem;
+    color: var(--black);
+  }
+  .hero h1 .strike { color: var(--red); text-decoration: line-through; text-decoration-thickness: 4px; }
+  .hero .subhead {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+    line-height: 1.45;
+  }
+  .hero .subhead strong { color: var(--black); }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--black);
+    color: var(--paper);
+    padding: 0.95rem 1.8rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 2px solid var(--black);
+    transition: all 0.15s;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .btn-primary:hover { background: var(--gold-bright); color: var(--black); border-color: var(--gold-bright); }
+  .btn-secondary {
+    display: inline-block;
+    color: var(--black);
+    padding: 0.95rem 1.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  /* Urgency strip */
+  .urgency-strip {
+    background: var(--paper-2);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .urgency-strip .container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; text-align: center; }
+  .urgency-item .big { font-family: 'DM Mono', monospace; font-size: 1.6rem; font-weight: 500; color: var(--red); }
+  .urgency-item .small { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.35rem; }
+
+  /* Sections */
+  section { padding: 4rem 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    color: var(--black);
+  }
+  .section-lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    max-width: 680px;
+  }
+
+  /* Problem cards */
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .problem-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-left: 4px solid var(--red);
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .problem-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .problem-card p { font-size: 0.95rem; color: var(--muted); }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; counter-reset: step; }
+  .step { position: relative; padding-top: 3rem; }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .step h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.95rem; color: var(--muted); }
+
+  /* Pricing */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .price-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .price-card.featured {
+    border: 2px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(212, 160, 23, 0.15);
+    transform: translateY(-8px);
+  }
+  .price-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .price-tier {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.25rem;
+  }
+  .price-tagline {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    min-height: 2.6em;
+  }
+  .price-amount {
+    font-family: 'DM Mono', monospace;
+    font-size: 2.6rem;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .price-amount .per { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+  .price-delivery {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .price-features { list-style: none; margin-bottom: 2rem; flex: 1; }
+  .price-features li {
+    padding: 0.5rem 0;
+    font-size: 0.92rem;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .price-features li:last-child { border-bottom: none; }
+  .price-features li::before { content: "✓"; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .price-features li.excluded { color: #bbb; }
+  .price-features li.excluded::before { content: "—"; color: #ccc; }
+  .price-cta {
+    display: block;
+    text-align: center;
+    padding: 0.85rem;
+    background: var(--black);
+    color: var(--paper);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+  .price-cta:hover { background: var(--gold-bright); color: var(--black); }
+  .price-card.featured .price-cta { background: var(--gold); color: var(--black); }
+  .price-card.featured .price-cta:hover { background: var(--black); color: var(--paper); }
+
+  /* Case study / why me */
+  .whyme { background: var(--paper-2); margin: 0 -1.5rem; padding: 4rem 1.5rem; }
+  .whyme .container > div { background: #fff; padding: 2.5rem; border-left: 4px solid var(--gold); border-radius: 4px; }
+  .whyme blockquote {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.35;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .whyme .attribution { font-size: 0.9rem; color: var(--muted); }
+  .whyme .attribution strong { color: var(--black); }
+  .whyme ul { list-style: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .whyme ul li {
+    padding: 0.45rem 0;
+    font-size: 0.95rem;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+  .whyme ul li::before { content: "▸"; color: var(--gold); position: absolute; left: 0; }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--line); padding: 1.25rem 0; }
+  .faq-item summary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-item summary::after { content: "+"; color: var(--gold); font-size: 1.5rem; font-weight: 400; }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { padding-top: 0.8rem; color: var(--muted); font-size: 0.95rem; }
+
+  /* Final CTA */
+  .final-cta { background: var(--black); color: var(--paper); text-align: center; padding: 5rem 0; }
+  .final-cta h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .final-cta h2 .accent { color: var(--gold-bright); }
+  .final-cta p { max-width: 560px; margin: 0 auto 2rem; color: #ccc; font-size: 1.1rem; }
+  .final-cta .btn-primary {
+    background: var(--gold-bright);
+    color: var(--black);
+    border-color: var(--gold-bright);
+    padding: 1.1rem 2.3rem;
+    font-size: 1.05rem;
+  }
+  .final-cta .btn-primary:hover { background: #fff; border-color: #fff; }
+  .final-cta .fine-print { font-size: 0.8rem; color: #888; margin-top: 1.5rem; }
+
+  /* Footer */
+  footer { background: var(--ink); color: #888; padding: 2rem 0; font-size: 0.85rem; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer a { color: var(--gold-bright); text-decoration: none; }
+  footer .dot { color: #444; }
+
+  @media (max-width: 700px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+    .urgency-strip .container { grid-template-columns: 1fr; }
+    .hero { padding: 3rem 0 2.5rem; }
+    section { padding: 3rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="brand"><span class="accent">BIK</span> LOCKDOWN</div>
+    <div class="tagline">A BMH Solutions service</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>Your small business<br>is already a <span class="strike">maybe</span> target.</h1>
+    <p class="subhead">AI just got powerful enough to find every vulnerability in every piece of software — automatically. <strong>Enterprise security tools cost $5,000+ a month.</strong> You don't need enterprise. You need an operator who ran the same audit on his own one-person AI-integrated business and caught a live secret leak doing it.</p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn-primary">See Pricing</a>
+      <a href="#book" class="btn-secondary">Book a 15-min fit call →</a>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<div class="urgency-strip">
+  <div class="container">
+    <div class="urgency-item">
+      <div class="big">43%</div>
+      <div class="small">of cyberattacks target small business</div>
+    </div>
+    <div class="urgency-item">
+      <div class="big">$25K</div>
+      <div class="small">average cost of a single breach</div>
+    </div>
+    <div class="urgency-item">
+      <div class="big">60%</div>
+      <div class="small">of breached SMBs close within 6 months</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">The Problem</div>
+    <h2 class="section-title">Three things that changed in 2026</h2>
+    <p class="section-lead">If you run a small business with client data — trucking, contracting, healthcare, legal, accounting, real estate — you went from "probably fine" to "probably next" in the last six months. Here's why.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h3>AI can scan all software, everywhere</h3>
+        <p>Frontier models now do automated vulnerability discovery at a scale no attacker team could match. Public warnings from OpenAI and Anthropic. If your login page, your invoicing tool, or your client portal has a common flaw, a bot has already found it.</p>
+      </div>
+      <div class="problem-card">
+        <h3>SMBs are the softest target</h3>
+        <p>Enterprise has SOC teams. You don't. Attackers know the ROI on one small-business compromise beats fishing for enterprise fish.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Secrets leak from everywhere</h3>
+        <p>Your GitHub repo, your Google Drive, your <code>.env</code> file, your screenshots in a client email. Most small-business owners don't know they leaked until a stranger is in the account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">3 steps. 48 hours. No fluff.</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>Intake call</h3>
+        <p>15 minutes. You tell me what your business does, where your data lives, what you've already done. I tell you honestly whether you need an audit or whether free tools will do.</p>
+      </div>
+      <div class="step">
+        <h3>The scan</h3>
+        <p>Automated + manual attacker-mindset audit. Exposed ports, leaked secrets, weak auth, OWASP Top 10, public-repo PII, cloud permissions, SaaS attack surface. 40+ checks.</p>
+      </div>
+      <div class="step">
+        <h3>The report</h3>
+        <p>A prioritized PDF you can actually read. Critical / High / Medium / Low findings, each with a plain-English explanation and a concrete fix. Optional remediation session (Full tier).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="section-title">Three ways to get secure.</h2>
+    <p class="section-lead">One-time audits if you want a snapshot. Monthly monitoring if you want to stay ahead. All pricing below is for single-operator small businesses — contact for fleet, multi-site, or enterprise scope.</p>
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-tier">Scan</div>
+        <div class="price-tagline">A prioritized report. DIY remediation. Fastest way to know what you're sitting on.</div>
+        <div class="price-amount">$499</div>
+        <div class="price-delivery">Delivered in 48 hours</div>
+        <ul class="price-features">
+          <li>Automated CLI scan (40+ checks)</li>
+          <li>Prioritized PDF report</li>
+          <li>Plain-English remediation notes</li>
+          <li>1 email Q&amp;A follow-up</li>
+          <li class="excluded">Live remediation session</li>
+          <li class="excluded">Ongoing monitoring</li>
+        </ul>
+        <a href="#book" class="price-cta">Start with Scan</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-tier">Full Audit</div>
+        <div class="price-tagline">Everything in Scan, plus we fix it together. Best for one-time peace of mind.</div>
+        <div class="price-amount">$1,499</div>
+        <div class="price-delivery">48-hour scan, 7-day engagement</div>
+        <ul class="price-features">
+          <li>Everything in Scan</li>
+          <li>60-min 1-on-1 remediation session</li>
+          <li>30-day follow-up Q&amp;A</li>
+          <li>Re-scan after fixes applied</li>
+          <li>Secret rotation guidance</li>
+          <li>Backup + recovery review</li>
+        </ul>
+        <a href="#book" class="price-cta">Book Full Audit</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Ongoing</div>
+        <div class="price-tagline">Automated re-scan every month. New-vulnerability alerts. Cheapest way to stay ahead.</div>
+        <div class="price-amount">$99<span class="per"> /mo</span></div>
+        <div class="price-delivery">Monthly scan + alerts</div>
+        <ul class="price-features">
+          <li>Monthly automated scan</li>
+          <li>New-vulnerability alerts (as disclosed)</li>
+          <li>Quarterly 30-min review call</li>
+          <li>Ongoing secret monitoring</li>
+          <li>Priority email access</li>
+          <li class="excluded">Full audit (add-on anytime)</li>
+        </ul>
+        <a href="#book" class="price-cta">Start Monitoring</a>
+      </div>
+
+    </div>
+    <p style="text-align:center; margin-top: 2rem; color: var(--muted); font-size: 0.9rem;">Pay by card, ACH, or check. No recurring charges without your approval.</p>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="whyme">
+  <div class="container">
+    <div class="section-eyebrow">Why me</div>
+    <h2 class="section-title">I'm not a consultant. I'm an operator.</h2>
+    <div>
+      <blockquote>"I ran my own audit on my own one-person AI-integrated business three times. The third one caught a live API key sitting in a cloud-synced folder. That's why I'm doing this — because if I found it on myself, it's out there on everyone else."</blockquote>
+      <div class="attribution"><strong>Bryan Hertzig</strong> — Owner, BMH Solutions LLC. Hotshot trucker, solo software builder, recovery background. Built a locally-hosted AI-integrated business operating system from scratch. 4 years sober this June.</div>
+      <ul>
+        <li>Built the audit tooling for my own stack before productizing it</li>
+        <li>Run the same process on my business every quarter — I eat my own cooking</li>
+        <li>Solo operator to solo operator — I know what you can actually change vs what "enterprise security" tools tell you to do</li>
+        <li>Plain language, concrete fixes. No compliance theater.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">The honest answers.</h2>
+
+    <details class="faq-item">
+      <summary>Who is this for?</summary>
+      <p>Solo operators and small businesses (1-10 people) that collect any kind of client or customer data — trucking, contracting, healthcare, legal, accounting, real estate, ecommerce, SaaS side-projects. If enterprise tools feel like overkill, this is built for you.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Who is this NOT for?</summary>
+      <p>Enterprises (50+ employees, multiple offices) — you need a dedicated SOC or MSSP, not me. Regulated industries requiring signed compliance attestation (HIPAA, SOC2, PCI Level 1) — I can point you toward partners. If you need an auditor who will testify in court, hire one.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What exactly gets scanned?</summary>
+      <p>Public-facing surface: domains, exposed ports, leaked secrets across GitHub/GitLab/Drive/Dropbox, API attack surface, CORS, SSL, known CVEs on declared dependencies, cloud permissions (if you grant read access), public repo PII scrub, OWASP Top 10 on any web app you own. 40+ checks. Full list in the intake call.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Will you see my sensitive data?</summary>
+      <p>No. Scans are structure + metadata only. I explicitly do not request or store customer PII, financial data, or production secrets. If the scan finds a leaked secret, you get its location and first few characters — you rotate, I don't touch it.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What if you find nothing?</summary>
+      <p>Congratulations — you're already ahead of most of your peers. You still get the PDF and the peace of mind of a documented third-party audit. Many clients turn that report into a trust marker on their own website.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What's your turnaround on Scan tier?</summary>
+      <p>48 hours from intake call to PDF in your inbox. Full Audit adds 5-7 days for the remediation engagement. Ongoing tier scans overnight on the 1st of each month.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is this going to turn into upsell hell?</summary>
+      <p>No. I'm a one-person shop. I don't have an SDR team or a sales pipeline. You buy what you need, you get exactly that, and if you want more next time, you come back. That's it.</p>
+    </details>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="book">
+  <div class="container">
+    <h2>Find your vulnerabilities <span class="accent">before AI does.</span></h2>
+    <p>Book a 15-minute fit call. If we're not a match I'll tell you and point you at something better. No pressure, no scripts.</p>
+    <a href="mailto:bmhsolutions3711@gmail.com?subject=BIK%20Lockdown%20-%20Fit%20Call&body=Hi%20Bryan%2C%0A%0AI%20saw%20BIK%20Lockdown%20and%20wanted%20to%20schedule%20a%2015-minute%20fit%20call.%0A%0ABusiness%3A%20%0AWhere%20data%20lives%3A%20%0AWhat%20worries%20me%20most%3A%20%0APreferred%20time%3A%20" class="btn-primary">Email bmhsolutions3711@gmail.com</a>
+    <div class="fine-print">Replies within 24 hours. Calls usually scheduled within 3 business days.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>© 2026 <strong style="color:#fff;">BMH Solutions LLC</strong> · Green, Ohio · DOT 04349026</div>
+    <div><a href="mailto:bmhsolutions3711@gmail.com">bmhsolutions3711@gmail.com</a> <span class="dot">·</span> (614) 704-3088</div>
+  </div>
+</footer>
+
+</body>
+</html>
